@@ -1,0 +1,13 @@
+# Keeps the free Supabase project from being paused for inactivity (it pauses after about 7 days without use).
+name: keep-supabase-awake
+on:
+  schedule:
+    - cron: '0 6 */3 * *'
+  workflow_dispatch:
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          curl -fsS -o /dev/null -w "auth %{http_code}\n" "https://vddjzzeaawzkkbqmvuup.supabase.co/auth/v1/health" -H "apikey: sb_publishable_UPvjyT8tAtTrteP4hhiNjg_MO_zXXhq"
+          curl -sS -o /dev/null -w "rest %{http_code}\n" "https://vddjzzeaawzkkbqmvuup.supabase.co/rest/v1/" -H "apikey: sb_publishable_UPvjyT8tAtTrteP4hhiNjg_MO_zXXhq"
